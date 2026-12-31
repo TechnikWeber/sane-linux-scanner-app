@@ -22,7 +22,7 @@ jobs:
         run: |
           dnf install -y dist/*.noarch.rpm xorg-x11-server-Xvfb
           xvfb-run -a scan2paperless --selftest
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rpm
           path: dist/*.noarch.rpm
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
